@@ -1,0 +1,7 @@
+# Pinned SHA-256 of every published web loader (web/sw*.js), sha256sum format.
+# A published loader never changes: guard.js treats any change of the registered worker as an attack and wipes the keys.
+# deploy.sh and web-release.sh refuse a tree that differs from these pins or lacks sw-3.js; web/test/sw-pins.test.js in CI.
+# Add a line for a new loader (sw-4.js, ...) before its first deploy; never edit or remove a line.
+3e7b96735fce75c59a1469dd87fabf3ed7aeef63a91e68880d752c7e53e9dbb1  sw.js
+043abdd140052adb17ff96cee9e74fe3250dcd2ba328b061fe03651203390872  sw-2.js
+7e0c1e949ba813b520c8ca5d96e769aaaa39f3454ae966b6a61997df2789dfd6  sw-3.js

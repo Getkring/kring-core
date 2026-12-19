@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+# least privilege: the job only reads the repository
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: dart-lang/setup-dart@2286a0c042b44434fe26d292bbce8d34f7ec662b # v1
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+      - name: Dart package (analyze and test)
+        working-directory: packages/kring_core
+        run: |
+          dart pub get
+          dart analyze --fatal-infos
+          dart test
+      - name: Browser files against the vector in the repository
+        working-directory: web
+        run: node --test test/*.test.js
+      - name: The bundled noble build is the bundle of the pinned releases
+        working-directory: web/vendor/noble-build
+        run: |
+          npm ci --no-audit --no-fund
+          npm run verify
+      - name: Browser files against a vector written by this Dart code
+        run: |
+          (cd packages/kring_core && dart run tool/vector.dart > ../../web/test/core-vector.json)
+          cd web && node --test test/*.test.js

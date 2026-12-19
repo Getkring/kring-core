@@ -1,0 +1,170 @@
+{
+ "about": "Written by the roster code before the phone-join, strict-encoding and watch-management fixes; kept unchanged as a compatibility fixture.",
+ "circle": "0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5b",
+ "entries": [
+  {
+   "b": "{\"v\":1,\"c\":\"0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5b\",\"n\":0,\"prev\":null,\"t\":1796116020000,\"op\":\"create\",\"by\":\"0190a1b2-0000-7000-8000-000000000001\",\"dev\":\"0190a1b2-0000-7000-8000-000000000001\",\"box\":\"QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUE\",\"sig\":\"iojj3XQJ8ZX9UtstPLpdcspnCb8dlBIb83SIAbQPb1w\",\"role\":\"admin\"}",
+   "s": {
+    "by": "mSTAkUmainhK5KCVQqFREG3-FI3cpns6VFg-yZk-ppmsDeRdSumH-6qH8bU5FBEhvrgUl19wsDNqdTn_rMYHDQ"
+   }
+  },
+  {
+   "b": "{\"v\":1,\"c\":\"0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5b\",\"n\":1,\"prev\":\"VJaq5TcI_ATtoqjt1KabWY57yCwG5c3QMdhdPd1Pti0\",\"t\":1796116440000,\"op\":\"invite\",\"by\":\"0190a1b2-0000-7000-8000-000000000001\",\"ipk\":\"E5j2LG0aRXxRumpLXz29L2n8qTIWIY3ImX5Ba9F9k8o\",\"uses\":1,\"exp\":1796288400000}",
+   "s": {
+    "by": "AwuvmXrHHe-xVS8CCK4bMIRkNkjsHg044nhcAJn0Yyx_cNAygvJrypIsNG-9YtHFlcfdrWqN9VwrbJMXYJgbAw"
+   }
+  },
+  {
+   "b": "{\"v\":1,\"c\":\"0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5b\",\"n\":2,\"prev\":\"wQy9IBn3jHUTKKYay73Oggjcw88H6VUjG6NpixvJ7g4\",\"t\":1796116860000,\"op\":\"add\",\"by\":\"0190a1b2-0000-7000-8000-000000000002\",\"dev\":\"0190a1b2-0000-7000-8000-000000000002\",\"box\":\"QkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkI\",\"sig\":\"gTl3Dqh9F19Wo1Rmw0x-zMuNipG07jeiXfYPW4_Js5Q\",\"role\":\"member\",\"inv\":\"E5j2LG0aRXxRumpLXz29L2n8qTIWIY3ImX5Ba9F9k8o\"}",
+   "s": {
+    "inv": "bxcjadQTD03AdBjCQIBH-Cc0bXtbIHm0Sm-FEsBUxVGnP-ayNFVdv4W9_NdtMxzkkZQLPe4YJDA6Q_w_JRQ4Dg",
+    "self": "twg1sSb_YDv7BuX74JzhBo_cdSWryDZmDhd6GSoB5u0GAvtbNHBVecs8saGw5k5-tMTOappDxbecu8PGWDdyAw"
+   }
+  },
+  {
+   "b": "{\"v\":1,\"c\":\"0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5b\",\"n\":3,\"prev\":\"ywrXwkjrGs4Ent_DUxhVGeHMQoYfNb5o2u3WMYD-swY\",\"t\":1796117280000,\"op\":\"add\",\"by\":\"0190a1b2-0000-7000-8000-000000000001\",\"dev\":\"0190a1b2-0000-7000-8000-000000000003\",\"box\":\"Q0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0M\",\"sig\":\"7UkoxijRwsbq6QM4kFmVYSlZJzpcY_k2NsFGFKyHN9E\",\"role\":\"watch\",\"of\":\"0190a1b2-0000-7000-8000-000000000001\"}",
+   "s": {
+    "by": "zVQk5gy8PqiArz_Z4SjCdcs1pYq_P5QT22zDmZtJt1hnZyG2JX2gYStGv9vHsRMobN796pxgE2qQO_3hXSP6Dw"
+   }
+  },
+  {
+   "b": "{\"v\":1,\"c\":\"0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5b\",\"n\":4,\"prev\":\"fIDA3-Td0ZBSUFBlqeGHyJvzqWKlP45epfDPsLcyvxY\",\"t\":1796117700000,\"op\":\"add\",\"by\":\"0190a1b2-0000-7000-8000-000000000001\",\"dev\":\"0190a1b2-0000-7000-8000-000000000007\",\"box\":\"R0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0c\",\"sig\":\"6kpsY-KcUgq-9VB7Ey7F-ZVHdq6-vnuSQh7qaRRG0iw\",\"role\":\"viewer\"}",
+   "s": {
+    "by": "_hxCaGqdoKShRbB-odaWevWw1kPAhU-C93lRXruFq2m3Mic0uUc1qCGXni00-NX6bJ9SiIxkJr4Vz5mFDQaoCQ"
+   }
+  },
+  {
+   "b": "{\"v\":1,\"c\":\"0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5b\",\"n\":5,\"prev\":\"fO0N-EFM664BMx57H65Bf8y4eXZSenvUdP9aAo-J4UQ\",\"t\":1796118120000,\"op\":\"keys\",\"by\":\"0190a1b2-0000-7000-8000-000000000001\",\"e\":2,\"to\":[\"0190a1b2-0000-7000-8000-000000000001\",\"0190a1b2-0000-7000-8000-000000000002\",\"0190a1b2-0000-7000-8000-000000000003\",\"0190a1b2-0000-7000-8000-000000000007\"],\"kc\":\"kU0NrxhWe3Pcv9RIMJ7neyL0DjFxpLXcWnQHhH-4K54\"}",
+   "s": {
+    "by": "BnFjwEOjY8-7TXbMfjo-AsLWp3iZVvQLs8rs-KOXvUKtOKVieDmvqg9jEleh3PTNvG3R9g81gVOiP4E2VaGMCw"
+   }
+  },
+  {
+   "b": "{\"v\":1,\"c\":\"0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5b\",\"n\":6,\"prev\":\"WnF_SPF-KuS2Bw-eh0izZ4vwPEoQQ4UIUstMl3WAeMw\",\"t\":1796118540000,\"op\":\"add\",\"by\":\"0190a1b2-0000-7000-8000-000000000001\",\"dev\":\"0190a1b2-0000-7000-8000-000000000004\",\"box\":\"REREREREREREREREREREREREREREREREREREREREREQ\",\"sig\":\"ypOsFwUYcHHWe4PH_w7-gQjo7EUwV113JoeTM9vavnw\",\"role\":\"member\",\"via\":\"phone\",\"for\":[\"0190a1b2-0000-7000-8000-000000000002\"]}",
+   "s": {
+    "by": "l3qqaSV3tih1VCJwXjbp8mN9E_6UYu4ShhK8Qr_jkrPEws9ospnnm0b_MsjXbiLuOcfvzbJDinb3P1YWQ13HDQ"
+   }
+  },
+  {
+   "b": "{\"v\":1,\"c\":\"0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5b\",\"n\":7,\"prev\":\"eonW4jRWwrXEory3cs7BS_AJeE057x3EcWZQWO5ayhg\",\"t\":1796118960000,\"op\":\"confirm\",\"by\":\"0190a1b2-0000-7000-8000-000000000002\",\"dev\":\"0190a1b2-0000-7000-8000-000000000004\",\"box\":\"REREREREREREREREREREREREREREREREREREREREREQ\",\"sig\":\"ypOsFwUYcHHWe4PH_w7-gQjo7EUwV113JoeTM9vavnw\"}",
+   "s": {
+    "by": "Gh7E00-8xbjkvxLmfCwkJT3e0OLfDfa8r0KeMcx-NiwmogVh4yYkK2VvRLPqJLROEtLr92yG8O-ML0HDUIgBCQ"
+   }
+  },
+  {
+   "b": "{\"v\":1,\"c\":\"0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5b\",\"n\":8,\"prev\":\"504JpFh2o1WVt3EKrMfgtyDx9yrXXp211n9LVXZJflY\",\"t\":1796119380000,\"op\":\"confirm\",\"by\":\"0190a1b2-0000-7000-8000-000000000002\",\"dev\":\"0190a1b2-0000-7000-8000-000000000003\",\"box\":\"Q0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0M\",\"sig\":\"7UkoxijRwsbq6QM4kFmVYSlZJzpcY_k2NsFGFKyHN9E\"}",
+   "s": {
+    "by": "li74ExUenJZJxBkiMfWUKSibQSVd54AoSNH1yG8zcEtQVWDVSJIwA_tONiQplP34jjvjApWvR-8VSGiPSwkfBQ"
+   }
+  },
+  {
+   "b": "{\"v\":1,\"c\":\"0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5b\",\"n\":9,\"prev\":\"Srlz3BtJD9a4YHijrQPgYRyhtW3EAozdmX-q3Rk1JtY\",\"t\":1796119800000,\"op\":\"link\",\"by\":\"0190a1b2-0000-7000-8000-000000000002\",\"dev\":\"0190a1b2-0000-7000-8000-000000000003\",\"of\":\"0190a1b2-0000-7000-8000-000000000002\"}",
+   "s": {
+    "by": "ldtVQvEH45Xs86EDbyaOMrAjC_ObB0v6uGEn_3GXnZYWhEMQLFoMQYKAiwhoepGMuQzo88TlVyjeOE6mQT9RDA"
+   }
+  },
+  {
+   "b": "{\"v\":1,\"c\":\"0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5b\",\"n\":10,\"prev\":\"cy_MCLdUAyefPNWk_i28IAQ-1wz-xje2E0UHxicbCQI\",\"t\":1796120220000,\"op\":\"add\",\"by\":\"0190a1b2-0000-7000-8000-000000000001\",\"dev\":\"0190a1b2-0000-7000-8000-000000000006\",\"box\":\"RkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkY\",\"sig\":\"iodf_x6zhFFXes1a_uQFRWVo3XyJ4JCGOgVXvHr0nxc\",\"role\":\"watch\",\"of\":\"0190a1b2-0000-7000-8000-000000000001\"}",
+   "s": {
+    "by": "zJtgLb5kFyuaLyvqICQq4lOMyAwc4PAN5hw_QbRiKZojIsU4BDwevn19pd3Q0SrPaS85e8cw8HnN2nUpLTV-Dg"
+   }
+  },
+  {
+   "b": "{\"v\":1,\"c\":\"0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5b\",\"n\":11,\"prev\":\"0LneTzllaw5QmsDbii8AGUH8llVD90wMcTC1no53Qio\",\"t\":1796120640000,\"op\":\"confirm\",\"by\":\"0190a1b2-0000-7000-8000-000000000001\",\"dev\":\"0190a1b2-0000-7000-8000-000000000006\",\"box\":\"RkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkY\",\"sig\":\"iodf_x6zhFFXes1a_uQFRWVo3XyJ4JCGOgVXvHr0nxc\"}",
+   "s": {
+    "by": "E2hpZJ4aL4PVd71EorMZ9uggsb8zdSfyOAr6H0DXT9g2DQtANn0JfbQv6-8Q5qpUgo4A7MdVTHHTcHSFJ63aBQ"
+   }
+  },
+  {
+   "b": "{\"v\":1,\"c\":\"0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5b\",\"n\":12,\"prev\":\"Q806JURwmhRywHDxXVOFJXZhOQFYzD-yyUgOZLIqGfk\",\"t\":1796121060000,\"op\":\"add\",\"by\":\"0190a1b2-0000-7000-8000-000000000004\",\"dev\":\"0190a1b2-0000-7000-8000-000000000005\",\"box\":\"RUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUU\",\"sig\":\"bnoc3Smwt4_ROvTFWY_v9O8qlxZuPKby5Pv8zYBQW_E\",\"role\":\"member\",\"via\":\"phone\",\"for\":[\"0190a1b2-0000-7000-8000-000000000004\"]}",
+   "s": {
+    "by": "6heD5KzKyY1ctnQn5hxZ4zOFtfOy8s5ELh7gIaWPv1t3_iJF07xduI1TJrRnn7q9XOBTYvc9ZHBWwIorx-KvCw"
+   }
+  },
+  {
+   "b": "{\"v\":1,\"c\":\"0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5b\",\"n\":13,\"prev\":\"nTT2bMW_dXlmB0tmFQ435lUMDRHmo0f6HOU0HXke3qE\",\"t\":1796121480000,\"op\":\"confirm\",\"by\":\"0190a1b2-0000-7000-8000-000000000004\",\"dev\":\"0190a1b2-0000-7000-8000-000000000005\",\"box\":\"RUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUU\",\"sig\":\"bnoc3Smwt4_ROvTFWY_v9O8qlxZuPKby5Pv8zYBQW_E\"}",
+   "s": {
+    "by": "twR_54ArKth3LYjepdXnsw6OuQ8xu9Koe9Xyu61_YdEwdZ2DaUopIEgsyE97EVdtTg0-gJd96RV_2WaANsXHDA"
+   }
+  },
+  {
+   "b": "{\"v\":1,\"c\":\"0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5b\",\"n\":14,\"prev\":\"VDUZMfBV_RSoDQ2g98bMRDBejCFKRvaF_YPL4NKTjdQ\",\"t\":1796121900000,\"op\":\"remove\",\"by\":\"0190a1b2-0000-7000-8000-000000000001\",\"dev\":\"0190a1b2-0000-7000-8000-000000000002\"}",
+   "s": {
+    "by": "nS3zSL5LBpPito5peAb5sjM8QdtxvXsWRXduuDo6bmwp1d7VYZ1PNMf_G8NsBali5ctS-ptNmvKaZmhUVOgzDg"
+   }
+  },
+  {
+   "b": "{\"v\":1,\"c\":\"0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5b\",\"n\":15,\"prev\":\"HKIJxu3-OzsGiuQSmgrjFvbYWJdoZmWK2zV6yOa0HyI\",\"t\":1796122320000,\"op\":\"add\",\"by\":\"0190a1b2-0000-7000-8000-000000000001\",\"dev\":\"0190a1b2-0000-7000-8000-000000000003\",\"box\":\"Q0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0M\",\"sig\":\"7UkoxijRwsbq6QM4kFmVYSlZJzpcY_k2NsFGFKyHN9E\",\"role\":\"watch\",\"of\":\"0190a1b2-0000-7000-8000-000000000001\"}",
+   "s": {
+    "by": "d6t4fkXnyvFNEicLM_aLtlagkLJP7x4f9-AA3BCsvPP1Vr-qMSssgNbTvJAGFWGXoIlowvTREmi2EDMHym7JDQ"
+   }
+  },
+  {
+   "b": "{\"v\":1,\"c\":\"0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5b\",\"n\":16,\"prev\":\"1di4G5JpcNG-2zMoBadxPcvVM3EJFUbriKhspX7c4Hw\",\"t\":1796122740000,\"op\":\"keys\",\"by\":\"0190a1b2-0000-7000-8000-000000000001\",\"e\":3,\"to\":[\"0190a1b2-0000-7000-8000-000000000001\",\"0190a1b2-0000-7000-8000-000000000003\",\"0190a1b2-0000-7000-8000-000000000007\",\"0190a1b2-0000-7000-8000-000000000004\",\"0190a1b2-0000-7000-8000-000000000005\",\"0190a1b2-0000-7000-8000-000000000006\"],\"kc\":\"B2lOchsMUn0EW36TH8l5pny4mtIv4oxDCLCCkgqvTys\"}",
+   "s": {
+    "by": "uXF-QOgf5KRXgPIt9c2zkDN3n1r8Vjkfk6logqGRP1n7qpqShOlU-c5beq_L-zbkfD9ynLrI3WyHE9Bsibe-Dg"
+   }
+  },
+  {
+   "b": "{\"v\":1,\"c\":\"0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5b\",\"n\":17,\"prev\":\"E7838bxSeaZ4uWxqOLoPq6wtgYq404CYzPiCLKCkH0Y\",\"t\":1796123160000,\"op\":\"confirm\",\"by\":\"0190a1b2-0000-7000-8000-000000000001\",\"dev\":\"0190a1b2-0000-7000-8000-000000000001\",\"box\":\"QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUE\",\"sig\":\"iojj3XQJ8ZX9UtstPLpdcspnCb8dlBIb83SIAbQPb1w\",\"seal\":true}",
+   "s": {
+    "by": "VG7eeiI_ylkQMVVM7ZHe2eAb0AUh_pfmhsdPnEJX_tUEZZdyB05QChzH7tLchBOAcmqpU6eF3x96qjf5DlE7Ag"
+   }
+  }
+ ],
+ "head": "-P8_no2CMkC0m6hMVJsbqylAjgMjPkoNGIC7Lg_y3_Y",
+ "code": "4542 8446 7765 2650 2897",
+ "epoch": 3,
+ "enrollOpen": false,
+ "removed": [
+  "0190a1b2-0000-7000-8000-000000000002"
+ ],
+ "members": {
+  "0190a1b2-0000-7000-8000-000000000001": {
+   "role": "admin",
+   "addedBy": "0190a1b2-0000-7000-8000-000000000001",
+   "n": 0,
+   "verified": true,
+   "of": null
+  },
+  "0190a1b2-0000-7000-8000-000000000007": {
+   "role": "viewer",
+   "addedBy": "0190a1b2-0000-7000-8000-000000000001",
+   "n": 4,
+   "verified": true,
+   "of": null
+  },
+  "0190a1b2-0000-7000-8000-000000000004": {
+   "role": "member",
+   "addedBy": "0190a1b2-0000-7000-8000-000000000002",
+   "n": 6,
+   "verified": true,
+   "of": null
+  },
+  "0190a1b2-0000-7000-8000-000000000006": {
+   "role": "watch",
+   "addedBy": "0190a1b2-0000-7000-8000-000000000001",
+   "n": 10,
+   "verified": true,
+   "of": "0190a1b2-0000-7000-8000-000000000001"
+  },
+  "0190a1b2-0000-7000-8000-000000000005": {
+   "role": "member",
+   "addedBy": "0190a1b2-0000-7000-8000-000000000004",
+   "n": 12,
+   "verified": true,
+   "of": null
+  },
+  "0190a1b2-0000-7000-8000-000000000003": {
+   "role": "watch",
+   "addedBy": "0190a1b2-0000-7000-8000-000000000001",
+   "n": 15,
+   "verified": true,
+   "of": "0190a1b2-0000-7000-8000-000000000001"
+  }
+ },
+ "phoneJoins": {
+  "0190a1b2-0000-7000-8000-000000000004": true,
+  "0190a1b2-0000-7000-8000-000000000005": true
+ }
+}

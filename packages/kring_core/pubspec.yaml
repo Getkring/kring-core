@@ -1,0 +1,17 @@
+name: kring_core
+description: Kring core - end-to-end encryption, signed roster, pairing, invites and payload schemas of the Kring app.
+version: 0.1.0
+# Functional Source License 1.1 with an Apache 2.0 future license: see LICENSE.md, README.md and TRADEMARKS.md.
+license: FSL-1.1-ALv2
+# Not published until the owner decides otherwise.
+publish_to: none
+
+environment:
+  sdk: ^3.5.0
+
+dependencies:
+  cryptography: ^2.7.0
+
+dev_dependencies:
+  lints: ^5.0.0
+  test: ^1.25.0

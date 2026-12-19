@@ -1,0 +1,59 @@
+{
+ "msg": "a3Jpbmctcm9zdGVyMXx2ZWN0b3I",
+ "cases": {
+  "honest": {
+   "note": "ordinary signature",
+   "pk": "DKNc9R6HapUhF-YvVWN08KIBZOGL1gUroWUrgmP_aJA",
+   "sig": "uPxhHkgBWkt1vQxfPoi09X2CJip1oprJH-_RAs3pAUJLg6FlwAySiL9y_RjudWg4DPTG3uGWi4IeYycblJ80BQ",
+   "ok": true
+  },
+  "bigS": {
+   "note": "S + L (non-canonical scalar)",
+   "pk": "DKNc9R6HapUhF-YvVWN08KIBZOGL1gUroWUrgmP_aJA",
+   "sig": "uPxhHkgBWkt1vQxfPoi09X2CJip1oprJH-_RAs3pAUI4V5fC2m-k4JUP9bvMb0dNDPTG3uGWi4IeYycblJ80FQ",
+   "ok": false
+  },
+  "torsionR": {
+   "note": "R = rB + T8: cofactored verifiers accept",
+   "pk": "DKNc9R6HapUhF-YvVWN08KIBZOGL1gUroWUrgmP_aJA",
+   "sig": "xm93TsivS6i4Svd4Koj7RACB1yCsLgwm8E5L2nrnc92JCFbEBjh2dKIsO6892rS4TIu25NMeM15Zr_A8JXSRDw",
+   "ok": false
+  },
+  "negR": {
+   "note": "R = rB + T2, S = -(r + ka): an x-only comparison accepts",
+   "pk": "DKNc9R6HapUhF-YvVWN08KIBZOGL1gUroWUrgmP_aJA",
+   "sig": "Tc09juMv77RRld781LMrL0HYAdTtsFfzjhAp2Rm0wqOPOGmAJF16Y3MkSkVq0ITnOGNqDrsyvV9b7gsBLmlFAg",
+   "ok": false
+  },
+  "mixedExact": {
+   "note": "key aB + T8, cofactorless equation holds exactly",
+   "pk": "SlGp4mMkv2cG1nAKKkksK1vALVOfL5lZ03s5VCERBbY",
+   "sig": "2WkhIh4RmUsFxMIdjW1PYaLCu8pJkgFoFftamteWvItxM2L_4ukDyd9ZHIM3kkIB6YcsXWmJNlu-RpvW0xk6BQ",
+   "ok": true
+  },
+  "mixedCofactor": {
+   "note": "key aB + T8, only the cofactored equation holds",
+   "pk": "SlGp4mMkv2cG1nAKKkksK1vALVOfL5lZ03s5VCERBbY",
+   "sig": "j_wGRj_p3N6cl1PN7b4CYkG_ArRJf8fFx2Y2Wg8X753bjS1xlfEyQaCdSWiENWNKl0SfDjx4xo1hm7R6DCliCw",
+   "ok": false
+  },
+  "smallOrderKey": {
+   "note": "identity key, R = identity, S = 0: valid for every message",
+   "pk": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+   "sig": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+   "ok": false
+  },
+  "negZeroR": {
+   "note": "R = identity with the sign bit set (negative zero)",
+   "pk": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+   "sig": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+   "ok": false
+  },
+  "nonCanonicalKey": {
+   "note": "identity key encoded with y = p + 1 (ZIP-215 accepts), R = identity, S = 0",
+   "pk": "7v_______________________________________38",
+   "sig": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+   "ok": false
+  }
+ }
+}

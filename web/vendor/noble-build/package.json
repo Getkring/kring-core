@@ -1,0 +1,16 @@
+{
+  "name": "kring-noble-build",
+  "private": true,
+  "description": "Reproduces web/vendor/noble-2.js byte for byte from pinned upstream releases.",
+  "license": "SEE LICENSE IN ../../../packages/kring_core/LICENSE.md",
+  "scripts": {
+    "build": "esbuild entry.js --bundle --format=esm --minify --outfile=out/noble-2.js",
+    "verify": "node verify.mjs"
+  },
+  "devDependencies": {
+    "@noble/ciphers": "0.5.3",
+    "@noble/curves": "1.4.2",
+    "@noble/hashes": "1.4.0",
+    "esbuild": "0.25.0"
+  }
+}

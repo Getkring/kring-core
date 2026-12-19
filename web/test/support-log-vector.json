@@ -1,0 +1,17 @@
+{
+  "key": "ULqZBFbP7vtM9VMlDR2YPbcI4rWUgNLpfjZ3rK-Wf14",
+  "sid": "dGVzdHNpZDEyMzQ1",
+  "sealed": "ks1.d70laedBPuCLCpJjy4I6O6ZC3p3_QuL7ItyPMB2avjN3XYUodXvfKCuDm2mb_6R3RUqkkN85oZWqk0d0z5hI-p9I79Uatd_1iBmcjVWOor3JKLn_b6Wjejxt4B2uuvXhSRRqiiaLSQp_kCcYKnX4AwR6uYEF2mRJPb8jg-ux52j11D5o8eH11OHBqHs88YfI0gQh6Nrqfg57doxRJA1980DiQWkyCqAEsUzh8uzSR9w2wKMmo916liOfpAaisVQLGXDw7-VtYP3dId0m1ux-7IrvNnJ6BB9rpRJVxuh3byRHZ3T0DoSogKArfTRvf8TuS1maRCNDpC_aLLcX69gZ0P3hWQ1aBPCOkTXS",
+  "data": {
+    "logs": "2026-11-12T09:00:01 i/engine activiteit: on_foot\n2026-11-12T09:02:00 i/places aangekomen bij plek 01a1c2f0\n2026-11-12T09:03:00 w/sync netwerk weg",
+    "info": {
+      "mode": "walking",
+      "status": {
+        "perm": "always",
+        "ps": false,
+        "b": 81
+      },
+      "last_sync": "2026-11-12T09:01:00Z"
+    }
+  }
+}
