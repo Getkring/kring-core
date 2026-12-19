@@ -17,7 +17,8 @@ Included:
 - `apps/mobile/ios/Runner/KringSeal.swift` (iOS Location Push extension) and
   `apps/wear/core/src/main/kotlin/com/getkring/wear/core/Crypto.kt` (Wear OS).
 - Invite links hold no circle key (`j2=`): the joiner adds itself to the signed roster and a member's phone seals the
-  current key to it; links with the key from earlier apps are still accepted.
+  current key to it; links with the key from earlier apps are still accepted. A new circle key leaves a keyless link
+  open for the next person; a member confirms such later joins for apps from before keyless links.
 - A circle key is replaced once it is 30 days old (`key_age.dart`), by one member in turn.
 - `Ed25519Strict.kt`: the watch verifies signatures with the same strict rule as the phone and the browser.
 - Browser tests of the public files (`web/test`), runnable with Node alone, including the cross tests that hold the

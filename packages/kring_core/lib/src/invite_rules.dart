@@ -8,6 +8,7 @@
 import 'dart:math';
 
 import 'roster.dart';
+import 'roster_policy.dart';
 
 /// An invite link is usable for at most this long after its `invite` entry, whatever expiry it names.
 const inviteMaxAge = Duration(hours: 72);
@@ -95,7 +96,7 @@ List<InviteInfo> invitesOf(RosterState st) {
 ///   [inviteRotationGrace];
 /// - expired, at the latest [inviteMaxAge] after it was made: by the inviter at once, by others after the grace;
 /// - revoked: the revoking `keys` entry is itself the new key.
-/// A rotation voids every open invite on the server. [me] must be a verified, non-watch member. Pure, also in web/js.
+/// A rotation voids every open invite with a key on the server (a keyless one stays open). [me] must be a verified, non-watch member. Pure, also in web/js.
 bool inviteRotationDue(RosterState st, String me, {required int now}) {
   if (st.anchorMissing) return false;
   final mine = st.members[me];
@@ -122,9 +123,17 @@ bool inviteRotationDue(RosterState st, String me, {required int now}) {
 }
 
 /// How long a device that joined on a keyless invite waits for a member to seal the current circle key to it, before
-/// it makes the circle's next key itself. Its own key works without anyone, but costs more: every open invite ends at
-/// a new key, and it reads each member only after that member's phone has fetched it.
+/// it makes the circle's next key itself. Its own key works without anyone, but costs more: it reads each member only
+/// after that member's phone has fetched it, and an invite that carries the key ends at it (a keyless one stays open).
 const handoverWait = Duration(minutes: 5);
+
+/// Whether a device that joined on a keyless invite may make the circle's next key itself once [handoverWait] is over.
+/// Not while an app from before keyless invites would hold its join suspect (a newer key came between the invite and the
+/// join, [rosterPolicy] `asOlderApps`): such an app refuses every key that device makes, so its users could no longer
+/// read the circle. It then waits for a member: one that hands it the current key ([handoverDue]) also confirms the
+/// join for older apps ([olderAppsConfirmDue]), after which this holds again. Nobody loses anything by the wait; the
+/// newcomer reads nothing until a member's phone answers, as before it held a key.
+bool ownKeyAllowed(RosterState st, String me) => st.members.containsKey(me) && !rosterPolicy(st, asOlderApps: true).isSuspect(me);
 
 /// Members that joined on a keyless invite after the newest circle key was recorded: they cannot hold it, and nothing
 /// in their link gives it. A member that holds the key seals it to each of them (the roster, never the server, says

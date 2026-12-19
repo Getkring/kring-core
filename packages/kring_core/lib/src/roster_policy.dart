@@ -34,10 +34,12 @@ abstract final class SuspectReason {
   static const removedInviter = 'removed_inviter';
 
   /// A join on an invite that was no longer valid at that place in the chain: a newer circle key was recorded after it
-  /// (the server drops every open invite at a new key), a member was removed by someone else after it (the
-  /// server drops every open invite then too, so a removed person cannot come back on another member's link), or the
-  /// chain had already passed its deadline (its expiry, at most [inviteMaxAge] after it was made, plus a day of clock
-  /// tolerance).
+  /// (the server drops every open invite that carries a circle key at a new key; a keyless invite (`kl`) stays open
+  /// there, so a new key does not void it here either), a member was removed by someone else after it (the server drops
+  /// every open invite then too, so a removed person cannot come back on another member's link), or the chain had already
+  /// passed its deadline (its expiry, at most [inviteMaxAge] after it was made, plus a day of clock tolerance). Apps
+  /// before keyless invites also void a keyless invite at a new key ([rosterPolicy] with `asOlderApps`); a member
+  /// clears such a join for them with a `confirm` ([olderAppsConfirmDue]).
   static const staleInvite = 'stale_invite';
 
   /// A device that someone else removed joins again on an invite. Only a member adding it directly (a
@@ -72,7 +74,7 @@ typedef SuspectAct = ({int n, String op, String by, String? dev, int? epoch, Str
 
 /// Outcome of [rosterPolicy].
 class RosterPolicy {
-  RosterPolicy(this.acts, this.suspect);
+  RosterPolicy(this.acts, this.suspect, [this.phoneUnconfirmed = const {}]);
 
   /// Every suspect entry, in roster order: suspect admissions (`add`) and changes by suspect devices or dashboards.
   final List<SuspectAct> acts;
@@ -80,6 +82,11 @@ class RosterPolicy {
   /// Devices whose latest admission is suspect and not cleared, current members and former ones alike, with the reason
   /// of that admission.
   final Map<String, String> suspect;
+
+  /// Devices that, at the end of the chain, rest on a phone admitted via the number that no member that vouches has
+  /// confirmed (a day without objection proves such a phone for older keys, not for vouching): their `confirm` clears
+  /// nobody, and a `confirm` of them would prove them. The same set that decides who vouches above.
+  final Set<String> phoneUnconfirmed;
 
   /// Whether [device]'s admission is suspect.
   bool isSuspect(String device) => suspect.containsKey(device);
@@ -104,7 +111,9 @@ String _safeRole(Object? r) => r == 'member' || r == 'child' ? r as String : 'me
 
 /// Judges every entry of a verified roster at its place in the chain (see the top of this file). Pure and without a
 /// clock: the same roster gives the same verdict on every device, in Dart and in the browser.
-RosterPolicy rosterPolicy(RosterState st) {
+/// [asOlderApps]: judge as the apps from before keyless invites do (0.42.x and earlier), for which a newer circle key
+/// voids a keyless invite too. Only to see what an older app in the circle makes of a join ([olderAppsConfirmDue]).
+RosterPolicy rosterPolicy(RosterState st, {bool asOlderApps = false}) {
   final acts = <SuspectAct>[];
   final suspect = <String, String>{};
   final viewer = <String>{}, watch = <String>{}, phoneUnconfirmed = <String>{};
@@ -144,10 +153,12 @@ RosterPolicy rosterPolicy(RosterState st) {
     final exp = info?.exp ?? 0;
     final deadline = exp > 0 ? min(exp, cap) : cap;
     var latest = _t(st.entries[j]);
+    // the server keeps a keyless invite open at a new key: a later join on it is as valid as the first
+    final keysVoid = asOlderApps || st.entries[inv.n].b['kl'] != 1;
     for (var k = inv.n + 1; k < j; k++) {
       if (!trustedEntry[k]) continue;
       final e = st.entries[k];
-      if (e.op == 'keys' || (e.op == 'remove' && e.b['dev'] != e.by && !ignored.contains(k))) return SuspectReason.staleInvite;
+      if ((e.op == 'keys' && keysVoid) || (e.op == 'remove' && e.b['dev'] != e.by && !ignored.contains(k))) return SuspectReason.staleInvite;
       latest = max(latest, _t(st.entries[k]));
     }
     return latest > deadline + _skewMs ? SuspectReason.staleInvite : null;
@@ -268,7 +279,34 @@ RosterPolicy rosterPolicy(RosterState st) {
     // a suspect entry never moves an invite's deadline either
     if (acts.isNotEmpty && acts.last.n == i) trustedEntry[i] = false;
   }
-  return RosterPolicy(acts, suspect);
+  return RosterPolicy(acts, suspect, Set.unmodifiable(phoneUnconfirmed));
+}
+
+/// Members that an older app in the circle (from before keyless invites) holds suspect while the current rule holds them
+/// clean. The two readings differ in one point only (an older app counts a newer circle key against a keyless invite
+/// too), so every such verdict goes back to that: a join on a keyless link after a new key ([SuspectReason.staleInvite]),
+/// and further down the chain whatever such a member brought in before it was confirmed (a join on its invite:
+/// [SuspectReason.suspectInviter]; a device it added: [SuspectReason.suspectAuthor]). Such an app would alarm about them,
+/// seal them no key and refuse every key they make. A `confirm` by a member that vouches clears a suspect admission in
+/// every app version, so [me] writes one for each of them. Only a verified member that is no watch or web dashboard, not
+/// suspect in either view and not an unconfirmed phone in either view ([RosterPolicy.phoneUnconfirmed]: so its
+/// confirmation counts for older apps too; a phone once admitted via the number and confirmed since vouches like any
+/// member), and only for a verified person that is no watch, no web dashboard and not an unconfirmed phone either: the
+/// confirmation then changes nothing else (no phone is proven by it, no watch changes manager). Empty once confirmed.
+List<String> olderAppsConfirmDue(RosterState st, String me) {
+  if (st.anchorMissing) return const [];
+  final mine = st.members[me];
+  if (mine == null || !mine.verified || mine.isWatch || mine.role == 'viewer') return const [];
+  final older = rosterPolicy(st, asOlderApps: true);
+  if (older.suspect.isEmpty) return const [];
+  final current = rosterPolicy(st);
+  bool unconfirmed(String d) => older.phoneUnconfirmed.contains(d) || current.phoneUnconfirmed.contains(d);
+  if (older.isSuspect(me) || current.isSuspect(me) || unconfirmed(me)) return const [];
+  return [
+    for (final d in older.suspect.keys)
+      if (d != me && !current.isSuspect(d) && !unconfirmed(d))
+        if (st.members[d] case final m? when m.verified && !m.isWatch && m.role != 'viewer') d,
+  ];
 }
 
 /// Open invites that an honest app revokes with its next circle key: made by a device removed since, made before a removal

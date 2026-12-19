@@ -112,6 +112,19 @@ void main() {
     }
   });
 
+  test('waits while the server holds a newer key than the roster shows (its keys entry is still on its way)', () async {
+    final s = await st();
+    final order = [a.id, b.id, c.id]..sort();
+    final first = order[s.epoch % order.length];
+    final now = _t0 + keyMaxAge.inMilliseconds + _hour;
+    expect(s.epoch, 0, reason: 'never replaced: the roster names no epoch, the server says 1');
+    expect(keyAgeDue(s, first, now: now, serverEpoch: 1), isTrue);
+    expect(keyAgeDue(s, first, now: now, serverEpoch: 2), isFalse);
+    expect(keyAgeDue(s, first, now: now), isTrue, reason: 'without the server\'s word: the roster decides as before');
+    // a roster that lags the server for good does not stop the rule: at most as long as an invite can hold it up
+    expect(keyAgeDue(s, first, now: _t0 + keyMaxAge.inMilliseconds + inviteMaxAge.inMilliseconds, serverEpoch: 2), isTrue);
+  });
+
   test('never on a roster whose trusted head is missing', () async {
     final s = await verifyRoster(_circle, log, trustedHead: 'x' * 43);
     expect(s.anchorMissing, isTrue);

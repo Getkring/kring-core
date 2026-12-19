@@ -245,9 +245,11 @@ previous entry hash; if it is null, the literal text `null` is used.
   the time of the `keys` entry of the current epoch (or of the circle's first entry when the key was never replaced).
   Only verified members that are no watch and no web dashboard take part, in turns: in order of device id, starting
   one further at every epoch, each `keyAgeStep = 1 hour` after the one before (at most 24 hours), so one phone makes
-  the key and a phone that is off delays it by an hour. Because a new key ends every open invite (section 7.4), the
-  rotation waits while one is open, for at most 72 hours. The clock is the device's own; a key dated in the future is
-  not replaced early. Members keep earlier keys to read what was sent under them.
+  the key and a phone that is off delays it by an hour. Because a new key ends every open invite that carries the key
+  (section 7.4), and apps from before keyless invites hold a join after a new key suspect until a member confirms it
+  (section 7.2), the rotation waits while any invite is open, for at most 72 hours. It also waits while the server
+  holds a newer epoch than the roster shows (that `keys` entry is still on its way), also for at most 72 hours. The clock is the device's own; a
+  key dated in the future is not replaced early. Members keep earlier keys to read what was sent under them.
   The rule says when a rotation is *due*; it is not a hard limit on how long a key is used. A key can stay in use for
   30 days, plus up to 72 hours for an open invite, plus up to 24 hours of turns, and longer for as long as no phone that
   may make a key runs the app. A member can also sign a `keys` entry with a time in the future, which postpones the
@@ -368,7 +370,7 @@ circle key, its key boxes are refused (section 5.2), and the app warns. The reas
 | `viewer` | Written by a web dashboard, other than its own departure |
 | `suspect_author` | Written by a device whose own admission is suspect and was not confirmed since |
 | `removed_inviter` | A join on an invite whose inviter was removed or left after making it |
-| `stale_invite` | A join on an invite after a newer `keys` entry, after another member's removal by someone else, or after its deadline: its `exp`, at most `inviteMaxAge` after the invite, plus 24 hours of clock tolerance |
+| `stale_invite` | A join on an invite after a newer `keys` entry (not for a keyless invite, `kl: 1`; apps before keyless invites count it there too), after another member's removal by someone else, or after its deadline: its `exp`, at most `inviteMaxAge` after the invite, plus 24 hours of clock tolerance |
 | `removed_member` | A device that someone else removed joins again on an invite, other than an admin's invite made after that removal |
 | `suspect_inviter` | A join on an invite made by a web dashboard or a suspect device |
 | `no_authority` | A removal of someone else by a child, or of an admin by a member who is no admin; the author's own devices and the devices it added are exempt |
@@ -411,8 +413,20 @@ link, or one with anything appended, is no invite.
    commitment for that epoch where there is one.
 4. **Nobody answers.** If no box arrives within `handoverWait = 5 minutes` after the joiner first saw its own entry in
    the roster, it creates the circle's next key itself and seals it to every member of the roster: an ordinary rotation,
-   written as a `keys` entry. That needs no one online, but it ends every open invite (section 7.4) and each member
-   reads the joiner only after fetching that key.
+   written as a `keys` entry. That needs no one online; each member reads the joiner only after fetching that key. The
+   keyless invite stays open: the server keeps an invite open at a new key once its maker's own `invite` entry says
+   `kl: 1` (it learns the invite key `ipk` when the invite is made), and the roster policy does not count a `keys` entry
+   against a keyless invite (`stale_invite`, section 6.7). The next people on the same link join as the first did.
+5. **Older apps in the circle.** Apps from before keyless invites still count a newer `keys` entry against every invite,
+   so they hold a later joiner on a keyless link suspect: they would alarm, seal it no key and refuse every key it
+   makes. Therefore a member with a current app that vouches in both readings writes a `confirm` for such a joiner
+   (`olderAppsConfirmDue`); every app version clears a suspect join on a vouching member's `confirm`. The same holds
+   for whatever such a joiner brought in before it was confirmed (a join on its invite, its own second phone): the two
+   readings differ only in this rule, so everyone an older app holds suspect while the current rule does not is
+   confirmed. Until that confirmation is in, the joiner never makes a key itself (`ownKeyAllowed`), however long it
+   waits: an older app would refuse that key and its user could no longer read the circle. Nor does it make an invite
+   (nor while it holds no key). A member that hands it the key also confirms it. After a day without any answer the
+   joiner's app says so plainly and asks to have a member open or update Kring; it never leaves the circle by itself.
 
 What this gives:
 

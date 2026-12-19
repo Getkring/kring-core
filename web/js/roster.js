@@ -620,10 +620,12 @@ export function rosterPolicy(st) {
     const exp = st.invites[ipk]?.exp ?? 0;
     const deadline = exp > 0 ? Math.min(exp, cap) : cap;
     let latest = tOf(bodies[j]);
+    // the server keeps a keyless invite (`kl`) open at a new key: a later join on it is as valid as the first
+    const keysVoid = bodies[inv.n].kl !== 1;
     for (let k = inv.n + 1; k < j; k++) {
       if (!trustedEntry[k]) continue;
       const e = bodies[k];
-      if (e.op === 'keys' || (e.op === 'remove' && e.dev !== e.by && !ignored.has(k))) return SUSPECT.staleInvite;
+      if ((e.op === 'keys' && keysVoid) || (e.op === 'remove' && e.dev !== e.by && !ignored.has(k))) return SUSPECT.staleInvite;
       latest = Math.max(latest, tOf(bodies[k]));
     }
     return latest > deadline + INVITE_SKEW_MS ? SUSPECT.staleInvite : null;

@@ -5,6 +5,7 @@
 // no longer stays on one key for years. The app rotates by this rule. A browser and a watch make no
 // circle keys, so they have no counterpart of it.
 import 'invite_rules.dart';
+import 'roster_policy.dart' show olderAppsConfirmDue;
 import 'roster.dart';
 
 /// The oldest a circle key may get before a member replaces it.
@@ -26,10 +27,15 @@ int keyBorn(RosterState st) {
 /// - Only a verified member that is no watch and no web dashboard.
 /// - In turns: the members in order of device id, starting one further at every epoch, each [keyAgeStep] after the
 ///   one before (at most a day), so a phone that is switched off delays it by an hour, not for good.
-/// - A new key ends every open invite, so while one is open this waits, at most [inviteMaxAge] (no invite lives longer).
+/// - While an invite is open this waits, at most [inviteMaxAge] (no invite lives longer). A new key ends an invite that
+///   carries the key; a keyless one stays open, but an app from before keyless invites holds a join after a new key
+///   suspect until a member confirms it ([olderAppsConfirmDue]), so this waits for those too rather than cause that.
 /// - The clock is this device's. A key dated in the future (a phone with a wrong clock made it) is not replaced early:
 ///   that would make two phones with different clocks rotate in turns without end.
-bool keyAgeDue(RosterState st, String me, {required int now}) {
+/// - [serverEpoch]: the epoch the server holds keys for. Above the roster's, a newer key usually exists whose `keys` entry
+///   is still on its way: the age of the key it replaced says nothing, so this waits. Not for ever: a roster that lags
+///   the server for good (an entry that never came) waits at most [inviteMaxAge] longer, as for an open invite.
+bool keyAgeDue(RosterState st, String me, {required int now, int? serverEpoch}) {
   if (st.anchorMissing) return false;
   bool makes(RosterMember m) => m.verified && !m.isWatch && m.role != 'viewer';
   final mine = st.members[me];
@@ -39,6 +45,8 @@ bool keyAgeDue(RosterState st, String me, {required int now}) {
   final over = now - born - keyMaxAge.inMilliseconds;
   if (over < 0) return false;
   if (over < inviteMaxAge.inMilliseconds && invitesOf(st).any((i) => i.open(now))) return false;
+  // a circle's first key is epoch 1 without a `keys` entry (the roster then says 0)
+  if (over < inviteMaxAge.inMilliseconds && serverEpoch != null && serverEpoch > (st.epoch < 1 ? 1 : st.epoch)) return false;
   final order = [for (final m in st.members.values) if (makes(m)) m.device]..sort();
   final rank = (order.indexOf(me) - st.epoch) % order.length;
   return over >= (rank > 24 ? 24 : rank) * keyAgeStep.inMilliseconds;

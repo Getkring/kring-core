@@ -20,6 +20,9 @@ void main() {
     expect(expectOf('leftInviterThenConfirmed')['suspect'], isEmpty);
     expect((expectOf('leftInviterThenConfirmed')['acts'] as List).single[5], 'removed_inviter');
     expect((expectOf('staleAfterRotation')['suspect'] as Map).values, ['stale_invite']);
+    expect(expectOf('keylessAfterRotation')['suspect'], hasLength(1), reason: 'only the join after the removal');
+    expect((expectOf('keylessAfterRotation')['acts'] as List).single[5], 'stale_invite');
+    expect(expectOf('keylessChain')['acts'], isEmpty, reason: 'a chain on keyless links after a new key is clean');
     expect((expectOf('eternalInviteBusyCircle')['suspect'] as Map).values, ['stale_invite']);
     expect((expectOf('viewerMemberAndInvite')['suspect'] as Map).values.toSet(), {'viewer', 'suspect_inviter'});
     expect(trusted('viewerMemberAndInvite'), [false, false, false]);

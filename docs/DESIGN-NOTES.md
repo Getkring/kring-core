@@ -33,11 +33,16 @@ Until this version the link fragment held the current circle key. It now holds o
 hash of the signed `invite` entry (SPEC.md section 7).
 
 - **How the joiner gets a key.** It adds itself to the signed roster; a member's phone then seals the current key to
-  it. If no member answers within five minutes, the joiner makes the circle's next key itself.
+  it. If no member answers within five minutes, the joiner makes the circle's next key itself. The keyless link stays
+  open at that key, on the server and in the roster policy, so the next people on it join as the first did.
 - **Why not always the joiner's own key.** That would need nobody online and would give a newcomer nothing from before
   it joined. But every app already in use treats a join on an invite after a newer key as suspect, and the server drops
   open invites at a new key. A key per join would therefore end every other open invite and every further place on the
   same link. The hand-over changes nothing in the roster, so apps of every version keep agreeing on it.
+- **Older apps after a new key.** Apps from before keyless links still hold a join after a newer key suspect. A member
+  with a current app clears that for them with a `confirm`, which every version honours; until then the joiner makes no
+  key of its own (an older app would refuse it), and waits for a member instead. An older app can show a warning in
+  the short time between such a join and its confirmation.
 - **Why not a sealed key waiting on the server.** A key sealed under a secret from the link would be readable by anyone
   with the link and the server's data: the same exposure as before, one step removed.
 - **Cost.** A newcomer usually waits a few seconds, and up to five minutes when no member's phone can be woken. It can

@@ -100,6 +100,29 @@ Future<Map<String, Object?>> policyVector() async {
     cases['staleAfterRotation'] = (book: bk, boxes: [(x, 3, a)]);
   }
   {
+    // a keyless invite (`kl`) stays open at a new key: the joins after it are clean, and a member's confirm (for older
+    // apps) changes nothing; a removal of someone else still voids it
+    final bk = await base();
+    await bk.put('invite', a, {..._invite(ik), 'kl': 1});
+    await bk.join(m, ik, hours: 1);
+    await bk.put('keys', m, {'e': 2, 'to': [a.id, b.id, m.id], 'kc': 'x'}, hours: 1);
+    await bk.join(x, ik, hours: 2);
+    await bk.put('confirm', a, x.keys, hours: 2);
+    await bk.put('remove', a, {'dev': b.id}, hours: 3);
+    await bk.join(m2, ik, hours: 3);
+    cases['keylessAfterRotation'] = (book: bk, boxes: [(x, 3, a), (m, 2, a)]);
+  }
+  {
+    // a chain on keyless links after a new key: m joins after it, invites x on its own keyless link; x is clean
+    final bk = await base();
+    await bk.put('invite', a, {..._invite(ik), 'kl': 1});
+    await bk.put('keys', a, {'e': 2, 'to': [a.id, b.id], 'kc': 'x'}, hours: 1);
+    await bk.join(m, ik, hours: 1);
+    await bk.put('invite', m, {..._invite(ik2), 'kl': 1}, hours: 2);
+    await bk.join(x, ik2, hours: 2);
+    cases['keylessChain'] = (book: bk, boxes: [(x, 3, a)]);
+  }
+  {
     final bk = await base();
     await bk.put('invite', a, {'ipk': ik.pk, 'uses': 5, 'exp': 0});
     await bk.put('add', a, {...m.keys, 'role': 'member'}, hours: 97);
