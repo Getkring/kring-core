@@ -56,9 +56,9 @@ admitted on a new phone after a member approved its request with that phone's QR
 same number already in the circle, which itself approves nothing; a pairing never changes it for a member),
 `admitted_proven` (in the circle by a human decision: created it, joined on an invite of a proven member, or admitted by QR
 code), `admin_after_proof` (a new phone of an administrator admitted via its number without a QR code: a member until it is
-proven, then administrator again), `rejoin` (a signed request to come back, opaque), `last_shared_on` (the last UTC day
-on which this member's device sent a location envelope into this circle: a date only, overwritten by the next day, used
-to count active circles): all **plain**.
+proven, then administrator again), `rejoin` (a signed request to come back, opaque), `last_shared_on` and `last_sent_on` (the last UTC
+day on which this member's device sent a location envelope, and any envelope, into this circle: dates only, overwritten
+by the next day, used to count active circles): all **plain**.
 Members unseen for 182 days are removed (never leaving a family without an adult); abandoned and duplicate installations
 are removed by further clean-up rules.
 
@@ -195,13 +195,18 @@ report; no time-based clean-up found.
 | `energy_reports` (anonymous battery reports: OS, model, app version, consumption) | plain, no device or account id | 400 days |
 | `usage_reports` (anonymous usage: OS, app version, country, install week, counts) | plain, no device or account id | 400 days |
 | `users_daily`, `app_daily`, `app_cohort_weekly` | aggregate | `app_*` 400 days; `users_daily` no clean-up found |
+| `stats_test_devices` (device ids recognised as automated test traffic) | plain device id, nothing else | until the device row is deleted or the rule no longer matches |
 
 `usage_reports.country` is the region of the phone's language setting, not a place. The reports are voluntary and
 carry a random one-off id, so they are a sample and cannot be tied to a phone.
 
 `app_daily` also holds the daily numbers of active users and active circles (`real_*`). They are computed from data
 listed in this document (circle membership, `devices.last_seen_at`, the arrival time of `loc_batch` envelopes and
-`circle_members.last_shared_on`) and stored as numbers only: no per-device or per-circle activity history is kept.
+`circle_members.last_shared_on` / `last_sent_on`) and stored as numbers only: no per-device or per-circle activity history is kept.
+
+`stats_test_devices` marks registrations made by app store test robots, so the statistics can leave them out: an
+install code with ten or more registrations that each vanished within the hour, none with a verified number. It is
+derived from columns of `devices` listed above and holds no data of its own.
 
 ## Website and administration
 
